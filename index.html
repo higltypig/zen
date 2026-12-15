@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen</title>
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --card: #ffffff;
+            --primary: #7d8c96;
+            --accent: #a8dadc;
+            --text: #4a4e69;
+            --success: #95d5b2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            background: var(--card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .hidden { display: none !important; }
+
+        h1 { text-align: center; margin-bottom: 1rem; font-weight: 300; letter-spacing: 2px; }
+        h2 { border-left: 4px solid var(--accent); padding-left: 10px; margin-top: 0; }
+
+        .subtitle { font-size: 0.8rem; color: #888; margin-bottom: 15px; }
+
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; gap: 10px; flex-wrap: wrap; }
+        .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .header-actions button { padding: 6px 10px; font-size: 0.8rem; }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        textarea { min-height: 80px; resize: vertical; }
+
+        button {
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.2s;
+            font-family: inherit;
+        }
+
+        button:active { transform: scale(0.97); }
+        button:hover { background-color: #6c757d; }
+
+        .btn-small { background: var(--accent); color: #333; }
+        .logout-btn { background: #ffadb1; color: #333; }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .input-group-horizontal {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .input-group-horizontal input {
+            margin: 0;
+        }
+
+        .input-group-vertical {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .zen-thought-container {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: var(--primary);
+        }
+
+        .progress-section {
+            margin-bottom: 15px;
+        }
+
+        #progress-label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .progress-container {
+            background: #eee;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        #progress-bar {
+            background: var(--success);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 5px;
+        }
+
+        .btn-reality {
+            background: #ffd700;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 32px;
+            border-radius: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+        }
+
+        .guide-content {
+            max-width: 560px;
+            text-align: left;
+            overflow-y: auto;
+            max-height: 75vh;
+        }
+
+        .guide-item {
+            margin-bottom: 20px;
+        }
+
+        .guide-item p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        ul { list-style: none; padding: 0; margin: 0; }
+
+        .todo-item, .tada-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .item-text {
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .tada-item {
+            background: #f8fff9;
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+
+        .journal-entry {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .achievement-card {
+            background: #fdfcf0;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 15px;
+            border: 1px solid #eee8d5;
+            border-left: 4px solid #ffd700;
+        }
+
+        hr { border: 0; height: 1px; background: #eee; margin: 30px 0; }
+
+        .action-btns { display: flex; gap: 5px; flex-shrink: 0; }
+        .btn-edit { background: #e9ecef; color: #495057; padding: 5px 8px; font-size: 0.7rem; }
+        .btn-del { background: #ffccd5; color: #c9184a; padding: 5px 8px; font-size: 0.7rem; }
+    </style>
+</head>
+<body onload="initApp()">
+
+    <!-- Welcome/Intro Screen -->
+    <div id="intro-screen" class="container hidden">
+        <p>Before you begin, let's set up your space. This is a private tool designed for your mental well-being and reflection.</p>
+        <div style="text-align: left; margin: 20px 0;">
+            <p><strong style="color: #c9184a;">Security & Privacy:</strong> Your current password is the default ("1234"). Because this is a shared file, please use the "🔑" button in the top right to change it to something unique as soon as you enter. This ensures that only you can access your reflections.</p>
+
+            <p><strong style="color: #c9184a;">Data Storage:</strong> Your data is saved locally in your browser's memory on this specific machine. It is <em>not</em> uploaded to a cloud or server. If you clear your browser cache or switch devices, your data will not follow you automatically.</p>
+
+            <p><strong style="color: #c9184a;">Backups:</strong> Use the "Export" and "Import" buttons in the header to create backups of your progress or to move your data to a different device/browser.</p>
+
+            <hr style="margin: 20px 0; border: 0; height: 1px; background: #eee;">
+
+            <p><strong>To-Dos & Tada!</strong>: Break down your day into small steps. Moving a task to "Tada!" celebrates the momentum you've built.</p>
+            <p><strong>Daily Reflections</strong>: A safe space to process your feelings in real-time and acknowledge your current state without judgment.</p>
+            <p><strong>Hall of Fame</strong>: Your permanent library of triumphs—the evidence you need when things feel heavy, reminding you of everything you have already overcome.</p>
+            <p><strong>Reality Check</strong>: When self-doubt creeps in, use this to pull a random win from your Hall of Fame and ground yourself in the reality of your capabilities.</p>
+        </div>
+
+        <button onclick="goToLogin()">I'm ready to begin</button>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="container">
+        <h1 style="font-size: 3rem;">Zen</h1>
+        <p id="login-instruction">Enter password to enter your space.</p>
+        <input type="password" id="pass-input" placeholder="Password...">
+        <button onclick="checkPassword()">Unlock</button>
+    </div>
+
+    <!-- Main App Content -->
+    <div id="app-content" class="container hidden">
+        <header>
+            <h1 style="margin:0; font-size: 1.5rem;">Zen</h1>
+            <div class="header-actions">
+                <button class="btn-small" onclick="exportData()">Export</button>
+                <button class="btn-small" onclick="document.getElementById('importFile').click()">Import</button>
+                <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(event)">
+                <button class="btn-small" onclick="toggleInfo()">Guide</button>
+                <button class="btn-small" onclick="changePassword()">🔑</button>
+                <button class="btn-small logout-btn" onclick="logout()">Lock</button>
+            </div>
+        </header>
+
+        <div class="zen-thought-container">
+            <p id="zen-thought"></p>
+        </div>
+
+        <section class="todo-section">
+            <h2>To-Dos</h2>
+            <div class="progress-section">
+                <span id="progress-label">0% Complete</span>
+                <div class="progress-container">
+                    <div id="progress-bar"></div>
+                </div>
+            </div>
+            <div class="input-group input-group-horizontal">
+                <input type="text" id="todo-input" placeholder="What needs doing?">
+                <button onclick="addTodo()">Add</button>
+            </div>
+            <ul id="todo-list"></ul>
+        </section>
+
+        <hr>
+
+        <section class="tada-section">
+            <h2>Tada!</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p class="subtitle">Recent wins.</p>
+                <button class="btn-small" style="padding: 5px 10px;" onclick="clearTada()">Clear All</button>
+            </div>
+            <ul id="tada-list"></ul>
+        </section>
+
+        <hr>
+
+        <section class="journal-section">
+            <h2>Daily Reflections</h2>
+            <div class="input-group input-group-vertical">
+                <select id="mood-select">
+                    <option value="😊 Happy">😊 Happy</option>
+                    <option value="😐 Neutral">😐 Neutral</option>
+                    <option value="😔 Sad">😔 Sad</option>
+                    <option value="😰 Anxious">😰 Anxious</option>
+                    <option value="🚀 Productive">🚀 Productive</option>
+                </select>
+                <textarea id="journal-input" placeholder="How are you feeling right now?"></textarea>
+                <button onclick="saveJournal()">Save Reflection</button>
+            </div>
+            <div id="journal-display"></div>
+        </section>
+
+        <hr>
+
+        <section class="achievements-section">
+            <h2>Hall of Fame</h2>
+            <p class="subtitle">A permanent record of your triumphs.</p>
+            <div class="input-group input-group-vertical">
+                <textarea id="achievement-input" placeholder="What is a past achievement you're proud of?"></textarea>
+                <button onclick="saveAchievement()">Add to Hall of Fame</button>
+            </div>
+            <div id="achievements-display"></div>
+        </section>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn-reality" onclick="showRealityCheck()">✨ Reality Check</button>
+        </div>
+    </div>
+
+    <!-- Reality Check Modal -->
+    <div id="reality-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>A Reminder...</h2>
+            <p id="reality-text" class="item-text"></p>
+            <button onclick="closeRealityCheck()">Close</button>
+        </div>
+    </div>
+
+    <!-- Guide Modal -->
+    <div id="guide-modal" class="modal hidden">
+        <div class="modal-content guide-content">
+            <h2>The Zen Manual</h2>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">A guide to your personal space.</p>
+
+            <div class="guide-item">
+                <strong style="color: var(--primary);">To-Dos & Tada!</strong>
+                <p>Break down your day into manageable steps. When you complete a task, it moves to "Tada!"—a place to celebrate the momentum you've built and acknowledge your progress.</p>
+            </div>
+            <div class="guide-item">
+                <strong style="color: var(--primary);">Daily Reflections</strong>
+                <p>A safe space to process your feelings in real-time. Use this to check in with yourself and acknowledge your current state without judgment. It's okay to feel whatever you're feeling.</p>
+            </div>
+            <div class="guide-item">
+                <strong style="color: var(--primary);">Hall of Fame</strong>
+                <p>Your permanent library of triumphs. This is the evidence you need when things feel heavy—a reminder of everything you have already overcome and are capable of achieving.</p>
+            </div>
+            <div class="guide-item">
+                <strong style="color: var(--primary);">Reality Check</strong>
+                <p>When self-doubt creeps in, click this button to pull a random win from your Hall of Fame. It's designed to ground you in the reality of your capabilities when your mind tells you otherwise.</p>
+            </div>
+            <div class="guide-item">
+                <strong style="color: var(--primary);">Data & Security</strong>
+                <p>Your data is stored locally in your browser. Use "Export" to save a backup file and "Import" to restore it on a new device or after clearing your cache—and don't forget to change the default password to keep your data safe from prying eyes.</p>
+            </div>
+            <button onclick="toggleInfo()" style="margin-top: 20px;">I understand</button>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_PASSWORD = "1234";
+
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function readArrayStorage(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function normalizeImportedArray(value) {
+            if (Array.isArray(value)) return value;
+            if (typeof value === 'string') {
+                const parsed = JSON.parse(value);
+                if (Array.isArray(parsed)) return parsed;
+            }
+            return [];
+        }
+
+        async function hashPassword(password) {
+            const msgUint8 = new TextEncoder().encode(password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function getSavedHash() {
+            let stored = localStorage.getItem('zen_password_hash');
+            if (!stored) {
+                const defaultHash = await hashPassword(DEFAULT_PASSWORD);
+                localStorage.setItem('zen_password_hash', defaultHash);
+                return defaultHash;
+            }
+            return stored;
+        }
+
+        const zenThoughts = [
+            "One step is enough for today.",
+            "You have survived 100% of your hardest days.",
+            "Progress is not always linear.",
+            "Be gentle with yourself. You are doing your best.",
+            "Focus on the next small thing, not the whole mountain.",
+            "Your feelings are valid, but they aren't always facts.",
+            "You have achieved so much already.",
+            "Rest is productive too."
+        ];
+
+        function initApp() {
+            setupEventListeners();
+
+            const hasVisitedBefore = localStorage.getItem('zen_visited');
+            if (!hasVisitedBefore) {
+                document.getElementById('intro-screen').classList.remove('hidden');
+                document.getElementById('login-screen').classList.add('hidden');
+            } else {
+                document.getElementById('login-screen').classList.remove('hidden');
+                document.getElementById('intro-screen').classList.add('hidden');
+                updateLoginInstruction();
+                setTimeout(() => document.getElementById('pass-input').focus(), 100);
+            }
+        }
+
+        function goToLogin() {
+            localStorage.setItem('zen_visited', 'true');
+            const passInput = document.getElementById('pass-input');
+            passInput.value = "";
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            setupEventListeners();
+            updateLoginInstruction();
+            setTimeout(() => passInput.focus(), 100);
+        }
+
+        async function checkPassword() {
+            const input = document.getElementById('pass-input');
+            const inputHash = await hashPassword(input.value);
+            const storedHash = await getSavedHash();
+
+            if (inputHash === storedHash) {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('app-content').classList.remove('hidden');
+                loadData();
+                setZenThought();
+                setupEventListeners();
+            } else {
+                alert("Incorrect password.");
+            }
+        }
+
+        function logout() { location.reload(); }
+
+        async function changePassword() {
+            const newPass = prompt("Enter your new password:");
+            if (newPass !== null && newPass !== "") {
+                const newHash = await hashPassword(newPass);
+                localStorage.setItem('zen_password_hash', newHash);
+                alert("Password updated successfully!");
+                updateLoginInstruction();
+            }
+        }
+
+        function setupEventListeners() {
+            const inputs = [
+                { id: 'pass-input', action: checkPassword },
+                { id: 'todo-input', action: addTodo },
+                { id: 'journal-input', action: saveJournal, multiLine: true },
+                { id: 'achievement-input', action: saveAchievement, multiLine: true }
+            ];
+
+            inputs.forEach(item => {
+                const el = document.getElementById(item.id);
+                if (!el || el.dataset.bound === 'true') return;
+                el.dataset.bound = 'true';
+
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        if (item.multiLine && e.shiftKey) return;
+                        e.preventDefault();
+                        item.action();
+                    }
+                });
+            });
+        }
+
+        function setZenThought() {
+            const thought = zenThoughts[Math.floor(Math.random() * zenThoughts.length)];
+            document.getElementById('zen-thought').innerText = `"${thought}"`;
+        }
+
+        function toggleInfo() {
+            document.getElementById('guide-modal').classList.toggle('hidden');
+        }
+
+        // --- Todo Logic ---
+        function addTodo() {
+            const input = document.getElementById('todo-input');
+            const text = input.value.trim();
+            if (!text) return;
+            const todos = readArrayStorage('todos');
+            todos.push({ text, completed: false });
+            localStorage.setItem('todos', JSON.stringify(todos));
+            input.value = "";
+            loadData();
+        }
+
+        function toggleTodo(index) {
+            const todos = readArrayStorage('todos');
+            if (!todos[index]) return;
+            todos[index].completed = !todos[index].completed;
+            localStorage.setItem('todos', JSON.stringify(todos));
+            loadData();
+        }
+
+        function editTodo(index) {
+            const todos = readArrayStorage('todos');
+            if (!todos[index]) return;
+            const newText = prompt("Edit your task:", todos[index].text);
+            if (newText !== null && newText.trim() !== "") {
+                todos[index].text = newText.trim();
+                localStorage.setItem('todos', JSON.stringify(todos));
+                loadData();
+            }
+        }
+
+        function deleteTodo(index) {
+            const todos = readArrayStorage('todos');
+            todos.splice(index, 1);
+            localStorage.setItem('todos', JSON.stringify(todos));
+            loadData();
+        }
+
+        // --- Tada! Logic ---
+        function clearTada() {
+            const todos = readArrayStorage('todos');
+            const filteredTodos = todos.filter(t => !t.completed);
+            localStorage.setItem('todos', JSON.stringify(filteredTodos));
+            loadData();
+        }
+
+        function moveToHallOfFame(index) {
+            const todos = readArrayStorage('todos');
+            if (!todos[index]) return;
+            if (!todos[index].completed) {
+                alert("Only completed tasks can be moved to the Hall of Fame!");
+                return;
+            }
+
+            const achievements = readArrayStorage('achievements');
+            const itemToMove = todos[index];
+
+            achievements.unshift({
+                text: `✨ ${itemToMove.text}`,
+                date: new Date().toLocaleDateString()
+            });
+
+            todos.splice(index, 1);
+
+            localStorage.setItem('todos', JSON.stringify(todos));
+            localStorage.setItem('achievements', JSON.stringify(achievements));
+            loadData();
+        }
+
+        // --- Journal Logic ---
+        function saveJournal() {
+            const input = document.getElementById('journal-input');
+            const mood = document.getElementById('mood-select').value;
+            const text = input.value.trim();
+            if (!text) return;
+
+            const entries = readArrayStorage('journal');
+            entries.unshift({
+                text,
+                mood,
+                date: new Date().toLocaleDateString()
+            });
+
+            localStorage.setItem('journal', JSON.stringify(entries));
+            input.value = "";
+            loadData();
+        }
+
+        function editJournal(index) {
+            const entries = readArrayStorage('journal');
+            if (!entries[index]) return;
+            const newText = prompt("Edit your reflection:", entries[index].text);
+            if (newText !== null && newText.trim() !== "") {
+                entries[index].text = newText.trim();
+                localStorage.setItem('journal', JSON.stringify(entries));
+                loadData();
+            }
+        }
+
+        function deleteJournal(index) {
+            const entries = readArrayStorage('journal');
+            entries.splice(index, 1);
+            localStorage.setItem('journal', JSON.stringify(entries));
+            loadData();
+        }
+
+        // --- Achievement Logic ---
+        function saveAchievement() {
+            const input = document.getElementById('achievement-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const achievements = readArrayStorage('achievements');
+            achievements.unshift({
+                text,
+                date: new Date().toLocaleDateString()
+            });
+
+            localStorage.setItem('achievements', JSON.stringify(achievements));
+            input.value = "";
+            loadData();
+        }
+
+        function editAchievement(index) {
+            const achievements = readArrayStorage('achievements');
+            if (!achievements[index]) return;
+            const newText = prompt("Edit your achievement:", achievements[index].text);
+            if (newText !== null && newText.trim() !== "") {
+                achievements[index].text = newText.trim();
+                localStorage.setItem('achievements', JSON.stringify(achievements));
+                loadData();
+            }
+        }
+
+        function deleteAchievement(index) {
+            const achievements = readArrayStorage('achievements');
+            achievements.splice(index, 1);
+            localStorage.setItem('achievements', JSON.stringify(achievements));
+            loadData();
+        }
+
+        // --- Reality Check Logic ---
+        function showRealityCheck() {
+            const achievements = readArrayStorage('achievements');
+            if (achievements.length === 0) {
+                alert("Your Hall of Fame is empty! Add some triumphs to use this feature.");
+                return;
+            }
+            const randomIdx = Math.floor(Math.random() * achievements.length);
+            document.getElementById('reality-text').innerText = achievements[randomIdx].text;
+            document.getElementById('reality-modal').classList.remove('hidden');
+        }
+
+        function closeRealityCheck() {
+            document.getElementById('reality-modal').classList.add('hidden');
+        }
+
+        window.addEventListener('click', (event) => {
+            const realityModal = document.getElementById('reality-modal');
+            const guideModal = document.getElementById('guide-modal');
+            if (event.target === realityModal) closeRealityCheck();
+            if (event.target === guideModal) toggleInfo();
+        });
+
+        // --- Data Management ---
+        function exportData() {
+            const payload = {
+                todos: readArrayStorage('todos'),
+                journal: readArrayStorage('journal'),
+                achievements: readArrayStorage('achievements'),
+                exportedAt: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const dateStamp = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `zen_backup_${dateStamp}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    const todos = normalizeImportedArray(data.todos);
+                    const journal = normalizeImportedArray(data.journal);
+                    const achievements = normalizeImportedArray(data.achievements);
+
+                    localStorage.setItem('todos', JSON.stringify(todos));
+                    localStorage.setItem('journal', JSON.stringify(journal));
+                    localStorage.setItem('achievements', JSON.stringify(achievements));
+                    loadData();
+                    alert("Data imported successfully!");
+                } catch {
+                    alert("Error importing file. Make sure it's a valid Zen backup.");
+                } finally {
+                    event.target.value = "";
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function loadData() {
+            try {
+                const todos = readArrayStorage('todos');
+                const todoList = document.getElementById('todo-list');
+                const tadaList = document.getElementById('tada-list');
+
+                todoList.innerHTML = "";
+                tadaList.innerHTML = "";
+
+                let completedCount = 0;
+
+                todos.forEach((t, i) => {
+                    const safeText = escapeHTML(t.text);
+                    if (!t.completed) {
+                        todoList.innerHTML += `
+                            <li class="todo-item">
+                                <span class="item-text">${safeText}</span>
+                                <div class="action-btns">
+                                    <button class="btn-edit" onclick="editTodo(${i})">Edit</button>
+                                    <button class="btn-del" onclick="deleteTodo(${i})">Del</button>
+                                    <button style="padding:5px; font-size:0.7rem;" onclick="toggleTodo(${i})">Done</button>
+                                </div>
+                            </li>`;
+                    } else {
+                        completedCount++;
+                        tadaList.innerHTML += `
+                            <li class="tada-item">
+                                <span class="item-text">${safeText}</span>
+                                <div class="action-btns">
+                                    <button class="btn-edit" onclick="editTodo(${i})">Edit</button>
+                                    <button class="btn-del" onclick="deleteTodo(${i})">Del</button>
+                                    <button class="btn-small" style="padding:5px; font-size:0.7rem;" onclick="moveToHallOfFame(${i})">Move to Hall of Fame</button>
+                                </div>
+                            </li>`;
+                    }
+                });
+
+                const total = todos.length;
+                const progress = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+                document.getElementById('progress-bar').style.width = `${progress}%`;
+                document.getElementById('progress-label').innerText = `${progress}% Complete`;
+
+                const entries = readArrayStorage('journal');
+                const display = document.getElementById('journal-display');
+                display.innerHTML = "";
+                entries.forEach((e, i) => {
+                    display.innerHTML += `
+                        <div class="journal-entry">
+                            <strong style="font-size:0.8rem">${escapeHTML(e.date)} ${escapeHTML(e.mood)}:</strong><br>
+                            <span class="item-text">${escapeHTML(e.text)}</span>
+                            <div class="action-btns" style="margin-top:10px; justify-content: flex-end;">
+                                <button class="btn-edit" onclick="editJournal(${i})">Edit</button>
+                                <button class="btn-del" onclick="deleteJournal(${i})">Del</button>
+                            </div>
+                        </div>`;
+                });
+
+                const achievements = readArrayStorage('achievements');
+                const achDisplay = document.getElementById('achievements-display');
+                achDisplay.innerHTML = "";
+                achievements.forEach((a, i) => {
+                    achDisplay.innerHTML += `
+                        <div class="achievement-card">
+                            <strong style="font-size:0.8rem; color:#b89b5e">${escapeHTML(a.date)}</strong><br>
+                            <span class="item-text">${escapeHTML(a.text)}</span>
+                            <div class="action-btns" style="margin-top:10px; justify-content: flex-end;">
+                                <button class="btn-edit" onclick="editAchievement(${i})">Edit</button>
+                                <button class="btn-del" onclick="deleteAchievement(${i})">Del</button>
+                            </div>
+                        </div>`;
+                });
+            } catch (e) {
+                console.error("Error loading data:", e);
+            }
+        }
+
+        async function updateLoginInstruction() {
+            const instructionEl = document.getElementById('login-instruction');
+            if (!instructionEl) return;
+
+            const storedHash = await getSavedHash();
+            const defaultHash = await hashPassword(DEFAULT_PASSWORD);
+
+            if (storedHash === defaultHash) {
+                instructionEl.innerText = "Enter password to enter your space (default 1234).";
+            } else {
+                instructionEl.innerText = "Enter password to enter your space.";
+            }
+        }
+    </script>
+</body>
+</html>
